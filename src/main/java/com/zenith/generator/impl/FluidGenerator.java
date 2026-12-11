@@ -6,7 +6,6 @@ import it.unimi.dsi.fastutil.ints.Int2ObjectLinkedOpenHashMap;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FlowingFluid;
 import net.minecraft.world.level.material.WaterFluid;
 
 import java.util.List;
@@ -28,11 +27,7 @@ public class FluidGenerator implements Generator {
                 boolean water = fluidState.getType() instanceof WaterFluid;
                 boolean source = fluidState.isSource();
                 int amount = fluidState.getAmount();
-                boolean falling = false;
-                if (fluidState.getType() instanceof FlowingFluid) {
-                    falling = fluidState.getValue(FlowingFluid.FALLING);
-                }
-                result.put(blockStateId, new FluidState(water, source, amount, falling));
+                result.put(blockStateId, new FluidState(water, source, amount, fluidState.isFalling()));
             }
         });
 

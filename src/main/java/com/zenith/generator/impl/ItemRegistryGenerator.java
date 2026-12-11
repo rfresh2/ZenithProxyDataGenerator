@@ -5,7 +5,7 @@ import com.zenith.extension.IItemProperties;
 import com.zenith.generator.JsonRegistryGenerator;
 import com.zenith.mc.item.*;
 import io.netty.buffer.ByteBufAllocator;
-import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
+import it.unimi.dsi.fastutil.ints.Int2ObjectAVLTreeMap;
 import lombok.SneakyThrows;
 import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.component.DataComponentMap;
@@ -30,7 +30,7 @@ import java.util.*;
 import static com.zenith.DataGenerator.LOG;
 
 public class ItemRegistryGenerator extends JsonRegistryGenerator<ItemData> {
-    private final IdentityHashMap<DataComponents, Int2ObjectArrayMap<byte[]>> encodedComponentBytesByDataComponents = new IdentityHashMap<>();
+    private final IdentityHashMap<DataComponents, Int2ObjectAVLTreeMap<byte[]>> encodedComponentBytesByDataComponents = new IdentityHashMap<>();
 
     public ItemRegistryGenerator() {
         super(ItemData.class, "ItemRegistry", ItemRegistrySpec.class, "items.smile");
@@ -124,7 +124,7 @@ public class ItemRegistryGenerator extends JsonRegistryGenerator<ItemData> {
     }
 
     DataComponents extractSerializedComponents(DataComponentMap components) {
-        var encodedComponents = new Int2ObjectArrayMap<byte[]>();
+        var encodedComponents = new Int2ObjectAVLTreeMap<byte[]>();
         for (TypedDataComponent component : components) {
             var type = component.type();
             var componentId = BuiltInRegistries.DATA_COMPONENT_TYPE.getId(type);
@@ -145,9 +145,9 @@ public class ItemRegistryGenerator extends JsonRegistryGenerator<ItemData> {
     }
 
     static class DataComponentsSerializer extends StdSerializer<DataComponents> {
-        private final IdentityHashMap<DataComponents, Int2ObjectArrayMap<byte[]>> encodedComponentBytesByDataComponents;
+        private final IdentityHashMap<DataComponents, Int2ObjectAVLTreeMap<byte[]>> encodedComponentBytesByDataComponents;
 
-        protected DataComponentsSerializer(final IdentityHashMap<DataComponents, Int2ObjectArrayMap<byte[]>> encodedComponentBytesByDataComponents) {
+        protected DataComponentsSerializer(final IdentityHashMap<DataComponents, Int2ObjectAVLTreeMap<byte[]>> encodedComponentBytesByDataComponents) {
             super(DataComponents.class);
             this.encodedComponentBytesByDataComponents = encodedComponentBytesByDataComponents;
         }
@@ -160,7 +160,7 @@ public class ItemRegistryGenerator extends JsonRegistryGenerator<ItemData> {
                 return;
             }
 
-            Int2ObjectArrayMap<byte[]> serializedComponents = new Int2ObjectArrayMap<>();
+            var serializedComponents = new Int2ObjectAVLTreeMap<byte[]>();
             for (var entry : components.getDataComponents().entrySet()) {
                 DataComponentType type = entry.getKey();
                 var componentId = type.getId();

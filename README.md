@@ -35,5 +35,3 @@ There is some awkwardness due to the indirect circular dependency between Zenith
 If you are making changes to data classes in the main ZenithProxy repo:
 
 Publish a ZenithProxy snapshot to your local maven repo with the `publishSnapshotPublicationToMavenLocal` task
-
-Then in this `dataGenerator` gradle project, add `mavenLocal()` to the top of the `repositories` block in `build.gradle.kts`

@@ -45,6 +45,6 @@ public class BlockTagsGenerator implements Generator {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        DataGenerator.LOG.info("{} generated with {} instances!", "BlockTags", tags.size());
+        DataGenerator.LOG.info("{} generated with {} instances!", "BlockTags", tagSet.size());
     }
 }

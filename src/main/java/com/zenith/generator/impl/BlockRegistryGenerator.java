@@ -63,10 +63,10 @@ public class BlockRegistryGenerator extends JsonRegistryGenerator<Block> {
     private PushReaction mapPistonPushReactionType(net.minecraft.world.level.material.PushReaction pushReaction) {
         return switch (pushReaction) {
             case PUSH_PULL -> PushReaction.NORMAL;
-            case PUSH -> PushReaction.DESTROY;
-            case POPPED -> PushReaction.BLOCK;
-            case IMMOVEABLE -> PushReaction.IGNORE;
-            case IGNORE_ENTITY -> PushReaction.PUSH_ONLY;
+            case PUSH -> PushReaction.PUSH_ONLY;
+            case POPPED -> PushReaction.DESTROY;
+            case IMMOVEABLE -> PushReaction.BLOCK;
+            case IGNORE_ENTITY -> PushReaction.IGNORE;
         };
     }
 

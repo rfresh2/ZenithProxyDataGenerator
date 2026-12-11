@@ -44,6 +44,6 @@ public class ItemTagsGenerator implements Generator {
         } catch (IOException e) {
             throw new RuntimeException(e);
         }
-        DataGenerator.LOG.info("{} generated with {} instances!", "ItemTags", tags.size());
+        DataGenerator.LOG.info("{} generated with {} instances!", "ItemTags", tagSet.size());
     }
 }
