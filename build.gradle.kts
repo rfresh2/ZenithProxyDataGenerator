@@ -33,15 +33,15 @@ loom {
 val lombokVersion = "1.18.48"
 
 dependencies {
-    minecraft("com.mojang:minecraft:26.4")
+    minecraft("com.mojang:minecraft:26.4.1")
     implementation("net.fabricmc:fabric-loader:0.20.1")
-    implementation("net.fabricmc.fabric-api:fabric-api:0.169.3+26.4")
+    implementation("net.fabricmc.fabric-api:fabric-api:0.169.5+26.4.1")
     implementation("com.palantir.javapoet:javapoet:0.23.0")
-    implementation("com.github.rfresh2:MCProtocolLib:26.4.0.1") {
+    implementation("com.github.rfresh2:MCProtocolLib:26.4.1.1") {
         exclude(group = "io.netty")
     }
     implementation("org.cloudburstmc.math:immutable:2.0")
-    implementation("com.zenith:ZenithProxy:26.4.0-SNAPSHOT") {
+    implementation("com.zenith:ZenithProxy:26.4.1-SNAPSHOT") {
         isTransitive = false
     }
     api(platform("tools.jackson:jackson-bom:3.3.0"))
